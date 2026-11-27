@@ -39,3 +39,24 @@ Ask Claude something like "review my PR", "review #123" or "look over this branc
 - `post` drafts GitHub review comments and posts only after you confirm
 
 Requirements: `git`, Python 3.9+ for the context script, and `gh` for reviewing GitHub PRs by number.
+
+## guided-tours
+
+A skill for building **interactive in-app guided tours**: new users practise real workflows on the app's real screens,
+against practice data that lives only in the browser, while the tour lights each thing to tap. It covers choosing the
+workflows, the practice layer (request interceptor + in-memory server), the tour engine and tour list, the guidance
+rules learned from real feedback (spotlight, page-first overviews with a gliding edge glow, paced steps, recaps,
+guidance inside windows, phone layout, 3D/canvas beacons) and how to test on desktop and phone, LTR and RTL.
+
+### Install
+
+```
+/plugin install guided-tours --marketplace Lebowzz/claude-skills
+```
+
+From a shell: `claude plugin install guided-tours --marketplace Lebowzz/claude-skills`.
+
+### Use
+
+Ask Claude for "a product tour", "an onboarding walkthrough", "a practice mode", "a demo of this workflow" or "a list
+of tours users can pick from".

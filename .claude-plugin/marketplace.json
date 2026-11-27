@@ -1,11 +1,18 @@
 {
   "name": "claude-skills",
-  "owner": { "name": "Lebowzz" },
+  "owner": {
+    "name": "Lebowzz"
+  },
   "plugins": [
     {
       "name": "pr-review-ui",
       "source": "./plugins/pr-review-ui",
       "description": "Senior-engineer PR review skill that teaches instead of fixing, plus a terminal UI: live progress band, review card and an interactive findings panel with progressive hints."
+    },
+    {
+      "name": "guided-tours",
+      "source": "./plugins/guided-tours",
+      "description": "Skill for building interactive in-app guided tours on real screens with practice data: spotlight, page overviews, paced steps, tour list."
     }
   ]
 }
