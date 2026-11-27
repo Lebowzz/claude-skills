@@ -71,7 +71,7 @@ Apply every rule in `references/ux-rules.md`. The flow they produce:
 3. Add `data-tour` markers to every control the tour points at, including inside windows.
 4. Add the step's targets (window-first; each field, then submit), its texts (title, body, recap) and hint labels in **every** language, plus a one-line overview for any new page or window.
 5. Register the tour with its start page and permissions.
-6. Add a test that runs the workflow through the practice server and asserts each step ticks, and that acting on another record does not.
+6. Add a test that runs the workflow through the practice server and asserts each step ticks, and that acting on another record does not. Many tours: see "Growing to many tours" in `references/implementation.md`.
 7. Walk it in the browser (Phase 6), then show it to the user and ask for the next one.
 
 ## Phase 6: Verify like a new user
@@ -84,7 +84,7 @@ Apply every rule in `references/ux-rules.md`. The flow they produce:
 
 ## Pitfalls that cost the most time
 
-See `references/implementation.md` for fixes. In short: a click on a card that floats over a modal dialog closes the dialog (and the pressed button may already be gone when the dialog checks); fade-in animations that use `transform` break a translated positioning wrapper; a spotlight under a dialog's overlay is invisible; a glow under a dim layer is invisible; "first empty field" targets jump away after one keystroke; the same button position for "Show me" and "Skip" lets a double press skip; preview-only badges overlap the tour card; made-up names collide with demo data.
+See `references/implementation.md` for fixes. In short: a click on a card that floats over a modal dialog closes the dialog (and the pressed button may already be gone when the dialog checks); fade-in animations that use `transform` break a translated positioning wrapper; a spotlight under a dialog's overlay is invisible; a glow under a dim layer is invisible; "first empty field" targets jump away after one keystroke; the same button position for "Show me" and "Skip" lets a double press skip; preview-only badges overlap the tour card; made-up names collide with demo data; menus opened from a window sit outside it; tabs hide under "More" on narrow screens; custom drop-downs and inputs without placeholders defeat CSS state selectors; screens that load data by themselves can tick a step the person never did.
 
 ## When reporting to the user
 

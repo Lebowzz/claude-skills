@@ -231,3 +231,41 @@ start the lane level with it instead of centring (or the card runs off the top).
   (`computer.type`) because setting `.value` does not reach React state.
 - Phone width: an iframe of the same page at 390×780; start the tour inside it via `iframe.contentDocument`.
 - Radix menus open on `pointerdown`, not `click`, when scripted.
+
+## 11. Growing to many tours
+
+- **One file per subject** in the practice server (`treatment.ts`, `notes.ts`, `labs.ts`, …) on a shared `kit.ts`
+  (route builders, JSON answers, the event union). The main server spreads each subject's routes *first*, so they win
+  over any older empty placeholder for the same path; delete the placeholders as you go.
+- **Routes may be async** (`await route.handle(...)`), e.g. to read an uploaded image's size.
+- **Seed one record per story, with fixed ids**: the customer waiting today, the one with an allergy, the overdue
+  follow-up, the finished work waiting to be billed. Put the ids in a tiny module the tour can import without loading
+  the practice server.
+- **Each tour remembers what it made** (`made.planId`, `made.caseId`, …) and its event handler only ticks steps for
+  that record, so acting on another record does not count.
+- **Steps can tick from three places**: a server event (something saved), the location (being on a page), or a window
+  opening (the tour already knows which window is open by its markers).
+- **Watch for screens that load data by themselves.** A report page that also loads the previous period for comparison
+  will look like "the person changed the period". Record what was loaded before the step, and tick only on something
+  new.
+- **Step titles need the same name variables as bodies** ("Call {{name}}"), or the raw placeholder shows.
+- **Quote the real button labels** in each language. Read them from the app's locale files rather than guessing.
+- **Invented figures for reports.** A practice dataset holds a day or two of activity, so reports and charts would be
+  empty. Generate steady, made-up figures for the past months (the same day always gives the same numbers) and say in
+  the tour that they are invented.
+
+## 12. More traps
+
+- **Menus opened from a window render outside it** (a portal). If targets are limited to the open window, also accept
+  elements inside `[role="menu"]`, or the pointer never reaches the menu item.
+- **Tabs hidden under "More"** on narrower screens: target the tab link (`a[href=…]`, which also matches the menu item
+  once open), then fall back to the "More" button.
+- **Custom drop-downs** (a button plus a hidden native `<select>`): `:has(option:checked)` on the visible part does not
+  work. Key off something that changes with it, such as the form's submit button still being disabled.
+- **`:placeholder-shown` only works when the input has a placeholder.** Otherwise add a small attribute that reflects
+  the state (`data-filled`).
+- **File uploads in practice.** The interceptor must pass `FormData` bodies through untouched. Keep each uploaded file
+  as an object URL in a tiny registry keyed by document id; the app's file, thumbnail and content URL builders check it
+  first; free the URLs when practice ends. Images then show in thumbnails and viewers without any request.
+- **Building many tours in one go surfaces real bugs** (in one app, a drug list printed a three-language object instead
+  of its text). Fix them in the app, not only in the practice data, and tell the user.

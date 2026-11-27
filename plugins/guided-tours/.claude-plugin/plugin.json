@@ -1,6 +1,6 @@
 {
   "name": "guided-tours",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Skill for building interactive in-app guided tours: real workflows on the app's real screens against practice data, with spotlight, page overviews, a paced tour card and a tour list.",
   "author": {
     "name": "Lebowzz"
