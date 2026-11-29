@@ -50,7 +50,7 @@ Every new workflow later adds the routes its screens call. Check the network tab
 - **Snapshot store** (tiny external store + `useSyncExternalStore`): `{ active, tour, steps, done, made }`. `made` remembers what the person created (the new customer's id, their booking's id) so the next steps point at *that* record and only *its* changes count.
 - **Completion:** event → step mapping per tour; some steps complete from location (being on the record's page). Steps can complete out of order.
 - **Targets:** `targetsFor(step, pathname, made)` returns an ordered list of `{ selector, hint, side? }`. The first one visible wins. **Targets inside an open window come first**, the page's own buttons after. Selectors use stable `data-tour="…"` markers added to the real components, never text or CSS classes.
-- **Tour list:** a dialog listing the tours this person can do (title, one line, step count, Start). The end card offers "Another tour".
+- **Tour list:** a dialog listing the tours this person can do, **grouped by who does them** ("Start here", "Front desk", "Day to day", "Records"…). On desktop it is wide, not long: the basics as one wide band, the groups side by side in columns, everything visible without scrolling. On phones only titles and step counts show. Each tour is one big button. The first-run offer shows this same list (basics highlighted, plus "Not now"), so the other tours are visible from the start. The end card offers "Another tour".
 
 ## Phase 4: Guidance UX (the part people judge)
 
@@ -60,7 +60,7 @@ Apply every rule in `references/ux-rules.md`. The flow they produce:
 2. **Orientation (first tour only).** After the welcome strip, light the main controls one at a time (menu, search, alerts, language, account) with one line each, "Skip the intro", and "Start the tour" on the last.
 3. **The task card** shows the step: title, why, "You are in: …", progress, and **Show me**. Nothing dims until they press it.
 4. **Spotlight:** the page dims except a hole around the target, with a ring and a short label with an arrow ("Book a visit here"). Taps pass through. Inside windows: ring and label only, no extra dim.
-5. **Inside windows:** keep pointing at every field, choice and submit, in order; stay on a field while it is being typed in.
+5. **Inside windows:** keep pointing at every field, choice and submit, in order; stay on a field while it is being typed in. **Point at everything the card's text asks for** (pick the person in a search list, tick the item, fill the one field the story needs), or the pointer drops out mid-step. If a window blocks the next step (the target is behind it), light the window's close button with "Close this window first" after about a second.
 6. **After each step:** a green "what just happened" note on the card, then the next step.
 7. **Canvas/3D targets:** make the object itself glow in a loop, turn the camera to it, and spotlight the whole canvas.
 
@@ -77,14 +77,15 @@ Apply every rule in `references/ux-rules.md`. The flow they produce:
 ## Phase 6: Verify like a new user
 
 - Walk every tour start to finish in a browser at **desktop and phone width** (a 390px iframe of the same page works when resizing is unreliable), in **LTR and RTL**, light and dark, and with reduced motion.
-- At each step check: is the target lit, does the label cover anything needed, is the card covering the target (it should move), can the card's buttons be pressed while a window is open, does the window stay open.
+- At each step check: is the target lit, does the label cover anything needed, is the card covering the target or a menu opened from it (it should move to a free corner), can the card's buttons be pressed while a window is open, does the window stay open.
+- **Run every tour to its end card**, not just the first steps. "The highlighting stops early" is the most common fault, and it hides in the last windows of each flow.
 - Drive long flows with small scripts that click by `data-tour` and read the card's and label's text; take screenshots at the moments that matter. If screenshots time out (heavy WebGL pages), read the DOM instead, or open a fresh tab.
 - Hot reload usually ends practice: restart the tour after each edit rather than debugging a stale state.
 - Run the project's full checks (lint, types, locale parity, tests) before reporting.
 
 ## Pitfalls that cost the most time
 
-See `references/implementation.md` for fixes. In short: a click on a card that floats over a modal dialog closes the dialog (and the pressed button may already be gone when the dialog checks); fade-in animations that use `transform` break a translated positioning wrapper; a spotlight under a dialog's overlay is invisible; a glow under a dim layer is invisible; "first empty field" targets jump away after one keystroke; the same button position for "Show me" and "Skip" lets a double press skip; preview-only badges overlap the tour card; made-up names collide with demo data; menus opened from a window sit outside it; tabs hide under "More" on narrow screens; custom drop-downs and inputs without placeholders defeat CSS state selectors; screens that load data by themselves can tick a step the person never did.
+See `references/implementation.md` for fixes. In short: a click on a card that floats over a modal dialog closes the dialog (and the pressed button may already be gone when the dialog checks); fade-in animations that use `transform` break a translated positioning wrapper; a spotlight under a dialog's overlay is invisible; a glow under a dim layer is invisible; "first empty field" targets jump away after one keystroke; the same button position for "Show me" and "Skip" lets a double press skip; preview-only badges overlap the tour card; made-up names collide with demo data; menus opened from a window sit outside it; tabs hide under "More" on narrow screens; custom drop-downs and inputs without placeholders defeat CSS state selectors; screens that load data by themselves can tick a step the person never did; smooth scrolling silently does nothing inside some scroll containers; the card covers a drop-down that opens under the target; a 3D glow made of emissive light alone is invisible on a white object, and the camera misses its target on the first frame.
 
 ## When reporting to the user
 

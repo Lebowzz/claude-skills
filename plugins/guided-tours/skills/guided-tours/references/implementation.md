@@ -144,8 +144,36 @@ spotlight by the hint so it fades in again when the target changes.
 **Trap: animations that use `transform`.** An enter animation on the element that is positioned with
 `translateY(-50%)` overrides that transform: put the animation on an inner element.
 
-**Trap: z-order.** Dialog overlays sit around z-50. Draw the spotlight above (z-55) when the target is inside a window,
-below the card (z-45/46) otherwise.
+**Trap: z-order.** Dialog overlays sit around z-50. Draw the ring and label above (z-55) when the target is inside a
+window or a menu, below the card (z-45/46) otherwise. Keep the dim layer a separate element that always stays at z-45
+and lift only the ring and label: a menu opened from a page (not a window) is then lit without being dimmed.
+
+## 5a. Where the card goes; scrolling; the close-window fallback
+
+```ts
+type CardAt = 'end' | 'up' | 'start';
+// `avoid` = the target's box joined with its open menu or list (closest [role=menu], [role=listbox], popper
+// wrapper) and with the element named by the target's optional `keepClear` selector.
+function cardPlace(avoid: DOMRect, cardH: number, w: number, h: number): CardAt {
+  const reach = 24, cardW = Math.min(420, w - 32), rtl = document.documentElement.dir === 'rtl';
+  const hits = (x: number, y: number) =>
+    !(avoid.right + reach < x || avoid.left - reach > x + cardW || avoid.bottom + reach < y || avoid.top - reach > y + cardH);
+  const endX = rtl ? 16 : w - cardW - 16, startX = rtl ? w - cardW - 16 : 16, bottom = h - cardH - 40;
+  if (!hits(endX, bottom)) return 'end';
+  if (!hits(endX, 72)) return 'up';
+  return w >= 640 && !hits(startX, bottom) ? 'start' : 'up';
+}
+```
+
+A target can carry `keepClear: '[data-tour="suggestions"]'` when pressing it reveals something the next step needs.
+
+**Scrolling:** keep a `WeakMap<Element, { tries, at }>`; scroll at most 3 times per element, 900ms apart, `smooth` the
+first time and `auto` after (smooth scrolling silently did nothing inside one side sheet).
+
+**Close-window fallback,** inside `measure`: when a dialog is open, no target matches inside it, and some target matches
+*outside* it, note the time; after ~1.2s point at the dialog's close button with the hint "Close this window first".
+Mark close buttons with `data-dialog-close` in the shared dialog component, and prefer one with visible text over the
+corner X. Reset the timer as soon as something matches inside again.
 
 ## 6. A card that floats over modal windows
 
@@ -212,7 +240,14 @@ useFrame((state) => {
 useEffect(() => { if (beacon !== null) api.focusOn(beacon, /* distance */ 95); }, [beacon]);   // turn the camera to it
 ```
 
-The next normal scene update restores the material, so clearing the beacon needs no cleanup. The tour spotlights the
+The next normal scene update restores the material, so clearing the beacon needs no cleanup (make sure it restores
+even when the object's target colour did not change: keep a `glowing` flag).
+
+**Trap: emissive light on a white object is invisible.** Blend the base colour toward the accent as well:
+`material.color.copy(base).lerp(ACCENT, 0.25 + 0.6 * amount); material.emissive.copy(ACCENT); material.emissiveIntensity = 0.1 + 0.45 * amount;`
+
+**Trap: the camera misses on the first step.** World matrices are not computed before the first frame, so reading an
+object's world centre then gives the origin. Call `object.updateWorldMatrix(true, false)` before reading it. The tour spotlights the
 canvas wrapper (`data-tour="model-3d"`) with "Tap X: it's the one glowing".
 
 ## 9. Orientation tips
@@ -231,6 +266,11 @@ start the lane level with it instead of centring (or the card runs off the top).
   (`computer.type`) because setting `.value` does not reach React state.
 - Phone width: an iframe of the same page at 390×780; start the tour inside it via `iframe.contentDocument`.
 - Radix menus open on `pointerdown`, not `click`, when scripted.
+- **A small harness** injected into the page saves hours on long flows: `state()` (card text, lit label, the element
+  under the ring), `go()` (dismiss strips, press Show me), `tap()` (fire pointer and mouse events on whatever is lit),
+  `type(v)` (set the lit input's value through the native value setter, then fire `input`, which does reach React).
+  Loop `go()`, `state()`, `tap()`/`type()`; when nothing is lit before the end card, you have found a pointer gap.
+- Pickers a script cannot drive (native file dialogs, canvas taps): set files with `DataTransfer`, or do them by hand.
 
 ## 11. Growing to many tours
 
