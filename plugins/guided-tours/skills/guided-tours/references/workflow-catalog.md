@@ -28,3 +28,15 @@ A good walk-through is a **story with a person in it** that ends in a visible re
 - The basics first (it doubles as the first-run tour), then the workflow the client will demo first, then by rank.
 - Each workflow needs the practice server to answer its screens: list those routes up front; the effort is mostly there.
 - Seed only the data the story needs (a debt to pay, a warning to trigger, a case due today).
+- **Check who can really do each step before writing it.** Read both the page (which buttons it shows to whom) and the
+  server rule. If an ordinary user cannot do the action ("update my phone number" was HR-only), the tour teaches the
+  path they do have (ask HR for it) and shows the direct way only to people allowed it. Never widen the app's rules to
+  make a tour work.
+- **Once the first tours exist, build the rest in parallel**: one worktree and one builder per tour or pair of tours,
+  all given the same written brief (recipe, shared files where they may only add lines, ports, checks, report format).
+  Expect conflicts only in the shared lists (events, subjects, the tour registry, the test list): resolve by union.
+  Watch for two builders choosing the same marker name for different controls on different pages.
+- **Drag-only controls** (an org chart, a board) can be toured: light the thing to drag, put the drop target's name in
+  the label, say "drag" on the card, and test with real mouse moves. Prefer a non-drag control when the screen has one.
+- **One subject owns each route.** When a later tour needs a route another subject answers, share state through the
+  practice server's shared map rather than answering it twice, or the two answers drift apart.

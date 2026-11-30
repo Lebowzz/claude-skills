@@ -82,6 +82,12 @@ new situation comes up, reason from it.
 - **Group the tours and keep them all on screen.** Groups by who does them, a wide layout on desktop (columns, not a
   long list), titles and step counts only on phones. Show the list in the first-run offer too, so people see there is
   more than the basics. *Why:* a flat list of eleven was "too long and confusing" and ran off the screen.
+- **Past about fifteen tours, split the biggest audience by purpose**, not alphabet: e.g. "For HR: setting up the
+  company" (done once) and "For HR: day to day" (done every week). Cut summaries at two lines, and let the list scroll
+  with its bottom line (the page-explanations checkbox, "Not now") pinned in view. *Why:* at twenty tours one screen
+  is no longer possible without hiding the summaries, and a choice that scrolls out of sight is a choice nobody sees.
+- **Two ways to do the same job are two sibling tours, named so the difference shows** ("Setting up your company by
+  hand" beside "… from Entra ID"), listed next to each other. The second one's ending says the ways can be mixed.
 
 ## Special targets
 
