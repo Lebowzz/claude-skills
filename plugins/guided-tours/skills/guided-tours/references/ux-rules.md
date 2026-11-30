@@ -53,6 +53,15 @@ new situation comes up, reason from it.
     page now", not about one button.
 18. **One line per overview**, once per page per run. Offer "Tell me more" (lighting the page's sections one by one)
     only where it adds something, and only after the owner agrees.
+18b. **Let people turn the page explanations off.** Every page strip has a second button next to "Got it":
+    **"Skip page explanations"**, a label that names exactly what is skipped (not "Skip", which reads as skipping the
+    step or the tour, and not "Don't show again", which does not say what). Pressing it hides the strips for the rest
+    of this tour and for later tours (remembered per person on the device); a hover title says how to undo it. The tour
+    list carries a checkbox, "Explain each page in one line before its task", so the choice is visible and reversible.
+    It does not skip the welcome and orientation (they have their own "Skip the intro"). *Why:* the owner liked the
+    overviews for a first tour but found them a stop on every page once people know the app; the choice has to be
+    offered on the first strip, clearly worded, without hunting for a setting. Consequence: each step's card text must
+    stand alone (say where to go and what to press) because the overview may never be shown.
 19. **Orientation before the first task** in the first-run tour: light the main controls one at a time (menu, search,
     alerts, language, account), one line each, "Skip the intro", "Start the tour" on the last.
 

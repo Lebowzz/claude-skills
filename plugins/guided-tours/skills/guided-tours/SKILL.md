@@ -56,7 +56,7 @@ Every new workflow later adds the routes its screens call. Check the network tab
 
 Apply every rule in `references/ux-rules.md`. The flow they produce:
 
-1. **Page first.** Arriving on a page or window the tour uses shows a **wide strip at the top** of it with a one-line overview ("Schedule: every booking, by staff member and time") while a **light glides around the page's edge**. "Got it" dismisses it. Each page or window is explained once per run.
+1. **Page first.** Arriving on a page or window the tour uses shows a **wide strip at the top** of it with a one-line overview ("Schedule: every booking, by staff member and time") while a **light glides around the page's edge**. "Got it" dismisses it. Each page or window is explained once per run. Next to "Got it", **"Skip page explanations"** turns the strips off for this person (remembered on the device), so the next pages go straight to the task; a checkbox in the tour list ("Explain each page in one line before its task") turns them back on. The card's own text must therefore say what to do and where without the overview.
 2. **Orientation (first tour only).** After the welcome strip, light the main controls one at a time (menu, search, alerts, language, account) with one line each, "Skip the intro", and "Start the tour" on the last.
 3. **The task card** shows the step: title, why, "You are in: …", progress, and **Show me**. Nothing dims until they press it.
 4. **Spotlight:** the page dims except a hole around the target, with a ring and a short label with an arrow ("Book a visit here"). Taps pass through. Inside windows: ring and label only, no extra dim.

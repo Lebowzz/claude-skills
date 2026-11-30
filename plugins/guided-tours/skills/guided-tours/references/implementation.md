@@ -224,6 +224,34 @@ narrow window.
 **Trap:** the glow must sit *above* the strip's dim layer (z one higher), or it is invisible. Verify the animation runs
 by reading `getComputedStyle(el).getPropertyValue('--tour-glow-angle')` twice.
 
+**"Skip page explanations"** (ux rule 18b). Keep the choice per person, outside the tour snapshot (which resets when a
+tour ends), and gate only the page overviews on it, not the welcome strip:
+
+```tsx
+const explainKey = (email: string) => `app.tours.explainPages.${email.toLowerCase()}`;
+const readExplain = (email: string) => { try { return localStorage.getItem(explainKey(email)) !== 'off'; } catch { return true; } };
+
+const [explainSet, setExplainSet] = useState<boolean | null>(null);
+const explainPages = explainSet ?? readExplain(email);
+const setExplainPages = (on: boolean) => { try { localStorage.setItem(explainKey(email), on ? 'on' : 'off'); } catch {} setExplainSet(on); };
+
+const pendingOverview = overview && explainPages && !s.seen.includes(overview.key) ? overview : null;
+
+<Overview … onDone={markSeen}>
+  <button className="btn btn-ghost" onClick={() => setExplainPages(false)}
+    title="Go straight to each task without this summary of the page. Turn it back on from the list of tours.">
+    Skip page explanations
+  </button>
+</Overview>
+// in the tour list:
+<label><input type="checkbox" checked={explainPages} onChange={(e) => setExplainPages(e.target.checked)} />
+  Explain each page in one line before its task</label>
+```
+
+Keep "Got it" the focused, primary button (Enter still means "Got it"), so a quick Enter never turns explanations off.
+Test it: press the skip on the first strip, go to the next page and assert no strip appears and the card shows the
+task, end the tour, open the list and assert the checkbox is unticked, tick it and assert the stored value is "on".
+
 ## 8. Canvas / 3D targets: a beacon
 
 A tiny external store (`setBeacon(id | null)` / `useBeacon()`) in a shared lib, so the tour and the canvas
