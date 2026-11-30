@@ -82,6 +82,15 @@ new situation comes up, reason from it.
 - **Group the tours and keep them all on screen.** Groups by who does them, a wide layout on desktop (columns, not a
   long list), titles and step counts only on phones. Show the list in the first-run offer too, so people see there is
   more than the basics. *Why:* a flat list of eleven was "too long and confusing" and ran off the screen.
+- **Past about a dozen tours, one audience at a time: "Start here" plus tabs.** The two first-run tours sit side by
+  side on top; below, one tab per audience ("Everyone", "Team leaders", "HR: setting up", "HR: day to day"), each
+  showing how many of its tours are done ("1/6"). The chosen tab lists its tours as rows: an icon, the title, a
+  one-line summary, steps and minutes, and "Start" or "✓ Done". The list opens on the tab that fits the person's role
+  (or the next with tours left), keeps a fixed panel height so switching tabs does not jump, and on phones the tabs
+  become chips that scroll sideways, with the chosen chip scrolled into view. Remember finished tours per person on
+  the device. *Why:* the owner found twenty tours in grouped columns "messy" on desktop and phone; tabs show at most
+  six rows at once, and the done marks turn the list into progress. Render every panel and hide the others, so tests
+  can find a tour, read its group, and open its tab first.
 - **Past about fifteen tours, split the biggest audience by purpose**, not alphabet: e.g. "For HR: setting up the
   company" (done once) and "For HR: day to day" (done every week). Cut summaries at two lines, and let the list scroll
   with its bottom line (the page-explanations checkbox, "Not now") pinned in view. *Why:* at twenty tours one screen
